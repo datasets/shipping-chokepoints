@@ -2,7 +2,7 @@ Recorded shipping through the Strait of Hormuz has almost stopped. About 90 ship
 
 ## What stands out
 
-- **Hormuz went from about 90 ships a day to 3.** Daily transits were 94 on 20 February 2026, 20 on 1 March and 0 on 4 March. Monthly averages since then range from 3 to 13 a day, against yearly averages of 85 to 92 a day in 2023, 2024 and 2025.
+- **Recorded Hormuz transits went from about 90 a day to 3.** Daily transits were 94 on 20 February 2026, 20 on 1 March and 0 on 4 March. Monthly averages since then range from 3 to 13 a day, against yearly averages of 85 to 92 a day in 2023, 2024 and 2025.
 - **The Red Sea route has been half-empty since 2024.** After attacks on shipping began in late 2023, traffic through Bab el-Mandeb fell from about 75 ships a day to about 33 (March 2024 to December 2025), and through Suez from 74 to 39. Ships went round Africa instead: the Cape of Good Hope went from 49 a day to 89.
 - **The busiest chokepoints are in Asia.** The Taiwan, Korea and Malacca straits each saw 70,000 to 90,000 transits a year in 2019-24, and the Bohai Strait 64,000, far more than Suez (20,000) or Panama (11,000).
 
