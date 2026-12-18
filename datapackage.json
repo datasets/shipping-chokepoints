@@ -1,0 +1,348 @@
+{
+  "name": "shipping-chokepoints",
+  "title": "Daily Ship Transits through 28 Maritime Chokepoints since 2019",
+  "description": "How many ships, and how much cargo, pass each day through the Strait of Hormuz, the Suez Canal, Bab el-Mandeb, the Panama Canal, the Cape of Good Hope and 23 other chokepoints, from January 2019 to December 2026. Traffic through Hormuz collapsed in March 2026, from about 90 ships a day in 2023-25 to 3; since 2024 Red Sea attacks have halved traffic through Bab el-Mandeb and sent ships round the Cape of Good Hope. From IMF PortWatch, using satellite ship-tracking (AIS) data.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "shipping",
+    "chokepoints",
+    "Strait of Hormuz",
+    "Suez Canal",
+    "Red Sea",
+    "Bab el-Mandeb",
+    "Panama Canal",
+    "Cape of Good Hope",
+    "ship transits",
+    "AIS",
+    "maritime trade",
+    "IMF PortWatch",
+    "tankers",
+    "oil shipping"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Package licence chosen by the publisher to match the IMF terms, which govern the data. IMF Special Terms for Statistical Data: users \"may download, extract, copy, create derivative works, publish, distribute, and use Data\" provided it appears accurately \"with attribution to the IMF as the source\"; material transformations must be stated; use must not imply IMF endorsement; for any potential commercial reuse, ask copyright@imf.org. Credit: IMF PortWatch (International Monetary Fund and University of Oxford), Daily Chokepoints Data.",
+      "path": "https://www.imf.org/en/About/copyright-and-terms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IMF PortWatch, Daily Chokepoints Data (ArcGIS feature layer), all 81,312 rows, 1 January 2019 to 13 December 2026",
+      "path": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+      "version": "retrieved 2026-12-19 from https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0; archive/daily-chokepoints-raw.csv sha256 4292e458b8e28248e3188942aad5581120067e57fc6ffa2ab1209e6d4c72fdcf"
+    },
+    {
+      "title": "IMF PortWatch, Chokepoints (names, locations, top industries)",
+      "path": "https://portwatch.imf.org/datasets/fa9a5800b0ee4855af8b2944ab1e07af",
+      "version": "archive/chokepoints-raw.csv sha256 328b391ed69b12e8d094733f2722b0318f97a548e554d7e011b834196572757d"
+    },
+    {
+      "title": "Method: Arslanalp, Koepke and Verschuur (2021), Tracking Trade from Space: An Application to Pacific Island Countries, IMF Working Paper 2021/225",
+      "path": "https://www.imf.org/en/Publications/WP/Issues/2021/08/20/Tracking-Trade-from-Space-An-Application-to-Pacific-Island-Countries-464345"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "Average daily ship transits and cargo, one row per chokepoint and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "chokepoint_id"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "chokepoint_id",
+            "type": "integer",
+            "description": "PortWatch chokepoint number (1-28)."
+          },
+          {
+            "name": "chokepoint",
+            "type": "string",
+            "description": "Chokepoint name."
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Days in the month with data."
+          },
+          {
+            "name": "ships_per_day",
+            "type": "number",
+            "description": "Average transits per day, all ships."
+          },
+          {
+            "name": "tankers_per_day",
+            "type": "number",
+            "description": "Average transits per day, tankers."
+          },
+          {
+            "name": "cargo_ships_per_day",
+            "type": "number",
+            "description": "Average transits per day, cargo ships other than tankers."
+          },
+          {
+            "name": "tonnes_per_day",
+            "type": "integer",
+            "description": "Average estimated cargo per day, metric tonnes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Ship transits and estimated cargo by ship type, one row per chokepoint and day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "chokepoint_id"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day (YYYY-MM-DD)."
+          },
+          {
+            "name": "chokepoint_id",
+            "type": "integer",
+            "description": "PortWatch chokepoint number (1-28)."
+          },
+          {
+            "name": "chokepoint",
+            "type": "string",
+            "description": "Chokepoint name."
+          },
+          {
+            "name": "container_ships",
+            "type": "integer",
+            "description": "Transits by container ships that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "dry_bulk_ships",
+            "type": "integer",
+            "description": "Transits by dry bulk carriers that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "general_cargo_ships",
+            "type": "integer",
+            "description": "Transits by general cargo ships that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "roro_ships",
+            "type": "integer",
+            "description": "Transits by roll-on/roll-off ships (vehicle carriers and ferries) that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "tanker_ships",
+            "type": "integer",
+            "description": "Transits by tankers that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "cargo_ships",
+            "type": "integer",
+            "description": "Transits by cargo ships of all kinds except tankers (container, dry bulk, general cargo and ro-ro) that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "total_ships",
+            "type": "integer",
+            "description": "Transits by all ships (cargo ships plus tankers) that day. A ship is counted once per transit, and again only after 48 hours."
+          },
+          {
+            "name": "container_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by container ships that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          },
+          {
+            "name": "dry_bulk_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by dry bulk carriers that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          },
+          {
+            "name": "general_cargo_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by general cargo ships that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          },
+          {
+            "name": "roro_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by roll-on/roll-off ships (vehicle carriers and ferries) that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          },
+          {
+            "name": "tanker_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by tankers that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          },
+          {
+            "name": "cargo_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by cargo ships of all kinds except tankers (container, dry bulk, general cargo and ro-ro) that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          },
+          {
+            "name": "total_tonnes",
+            "type": "integer",
+            "description": "Estimated cargo carried by all ships (cargo ships plus tankers) that day, metric tonnes (PortWatch's estimate from each ship's size, draught and capacity)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "chokepoints",
+      "path": "data/chokepoints.csv",
+      "title": "The 28 chokepoints: location, usual traffic and main goods",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "chokepoint_id"
+        ],
+        "fields": [
+          {
+            "name": "chokepoint_id",
+            "type": "integer",
+            "description": "PortWatch chokepoint number (1-28)."
+          },
+          {
+            "name": "chokepoint",
+            "type": "string",
+            "description": "Chokepoint name."
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Latitude."
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Longitude."
+          },
+          {
+            "name": "ships_per_year_2019_2024",
+            "type": "integer",
+            "description": "PortWatch's average yearly number of ship transits, 2019-2024."
+          },
+          {
+            "name": "top_industry_1",
+            "type": "string",
+            "description": "Biggest traded industry by estimated volume through the chokepoint (PortWatch estimate)."
+          },
+          {
+            "name": "top_industry_2",
+            "type": "string",
+            "description": "Second biggest."
+          },
+          {
+            "name": "top_industry_3",
+            "type": "string",
+            "description": "Third biggest."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "hormuz-red-sea",
+      "title": "Ships through the Strait of Hormuz fell from about 90 a day to 3 in March 2026; Red Sea traffic has gone round Africa since 2024",
+      "description": "Average ship transits per day, by month, January 2019 to December 2026 (December: first 13 days).",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": {
+              "field": "chokepoint",
+              "oneOf": [
+                "Strait of Hormuz",
+                "Bab el-Mandeb Strait",
+                "Cape of Good Hope",
+                "Suez Canal"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.ships_per_day)",
+            "as": "ships"
+          },
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "m"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "m",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "ships",
+            "type": "quantitative",
+            "axis": {
+              "title": "Ships per day"
+            }
+          },
+          "color": {
+            "field": "chokepoint",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Strait of Hormuz",
+              "Cape of Good Hope",
+              "Bab el-Mandeb Strait",
+              "Suez Canal"
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "chokepoint",
+              "type": "nominal",
+              "title": "Chokepoint"
+            },
+            {
+              "field": "month",
+              "type": "nominal",
+              "title": "Month"
+            },
+            {
+              "field": "ships",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "Ships per day"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
