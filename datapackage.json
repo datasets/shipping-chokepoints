@@ -1,7 +1,7 @@
 {
   "name": "shipping-chokepoints",
   "title": "Daily Ship Transits through 28 Maritime Chokepoints since 2019",
-  "description": "How many ships, and how much cargo, pass each day through the Strait of Hormuz, the Suez Canal, Bab el-Mandeb, the Panama Canal, the Cape of Good Hope and 23 other chokepoints, from January 2019 to December 2026. Traffic through Hormuz collapsed in March 2026, from about 90 ships a day in 2023-25 to 3; since 2024 Red Sea attacks have halved traffic through Bab el-Mandeb and sent ships round the Cape of Good Hope. From IMF PortWatch, using satellite ship-tracking (AIS) data.",
+  "description": "How many ships, and how much cargo, pass each day through the Strait of Hormuz, the Suez Canal, Bab el-Mandeb, the Panama Canal, the Cape of Good Hope and 23 other chokepoints, from January 2019 to December 2026. Recorded traffic through Hormuz collapsed in March 2026, from about 90 ships a day in 2023-25 to 3; since 2024 Red Sea attacks have halved traffic through Bab el-Mandeb and sent ships round the Cape of Good Hope. From IMF PortWatch, using satellite ship-tracking (AIS) data.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -23,7 +23,7 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Package licence chosen by the publisher to match the IMF terms, which govern the data. IMF Special Terms for Statistical Data: users \"may download, extract, copy, create derivative works, publish, distribute, and use Data\" provided it appears accurately \"with attribution to the IMF as the source\"; material transformations must be stated; use must not imply IMF endorsement; for any potential commercial reuse, ask copyright@imf.org. Credit: IMF PortWatch (International Monetary Fund and University of Oxford), Daily Chokepoints Data.",
+      "title": "Package licence chosen by the publisher to match the IMF terms, which govern the data. IMF Special Terms for Statistical Data: users \"may download, extract, copy, create derivative works, publish, distribute, and use Data\" provided it appears accurately \"with attribution to the IMF as the source\"; material transformations must be stated; for any potential commercial reuse, ask copyright@imf.org. The IMF general terms also apply: no implied IMF endorsement, and no bulk download by automated technology without permission. The IMF terms take precedence over this label. Credit: IMF PortWatch (International Monetary Fund and University of Oxford), Daily Chokepoints Data.",
       "path": "https://www.imf.org/en/About/copyright-and-terms"
     }
   ],
@@ -262,7 +262,7 @@
     {
       "name": "hormuz-red-sea",
       "title": "Ships through the Strait of Hormuz fell from about 90 a day to 3 in March 2026; Red Sea traffic has gone round Africa since 2024",
-      "description": "Average ship transits per day, by month, January 2019 to December 2026 (December: first 13 days).",
+      "description": "Average ship transits per day, by month, January 2019 to December 2026 (December: first 13 days). Ships with transponders switched off are not counted.",
       "resources": [
         "monthly"
       ],
