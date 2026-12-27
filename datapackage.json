@@ -261,22 +261,36 @@
   "views": [
     {
       "name": "hormuz-red-sea",
-      "title": "Ships through the Strait of Hormuz fell from about 90 a day to 3 in March 2026; Red Sea traffic has gone round Africa since 2024",
-      "description": "Average ship transits per day, by month, January 2019 to December 2026 (December: first 13 days). Ships with transponders switched off are not counted.",
+      "title": "Ships through the Strait of Hormuz fell from about 90 a day to 3 in March 2026",
+      "description": "Average ship transits a day, by month, January 2019 to December 2026 (December: first 13 days). Since 2024 ships have also avoided the Red Sea and Suez, going round the Cape of Good Hope instead. Ships with transponders switched off are not counted.",
       "resources": [
         "monthly"
       ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 340,
+        "height": 380,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "titleFontWeight": "normal",
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#d1d5db",
+            "tickColor": "#d1d5db"
+          }
+        },
         "transform": [
           {
             "filter": {
               "field": "chokepoint",
               "oneOf": [
                 "Strait of Hormuz",
-                "Bab el-Mandeb Strait",
                 "Cape of Good Hope",
                 "Suez Canal"
               ]
@@ -287,61 +301,195 @@
             "as": "ships"
           },
           {
-            "calculate": "toDate(datum.month + '-01')",
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month + '-01')",
             "as": "m"
           }
         ],
-        "mark": {
-          "type": "line",
-          "strokeWidth": 2
-        },
-        "encoding": {
-          "x": {
-            "field": "m",
-            "type": "temporal",
-            "axis": {
-              "title": null,
-              "format": "%Y",
-              "tickCount": 8
-            }
-          },
-          "y": {
-            "field": "ships",
-            "type": "quantitative",
-            "axis": {
-              "title": "Ships per day"
-            }
-          },
-          "color": {
-            "field": "chokepoint",
-            "type": "nominal",
-            "title": null,
-            "sort": [
-              "Strait of Hormuz",
-              "Cape of Good Hope",
-              "Bab el-Mandeb Strait",
-              "Suez Canal"
-            ]
-          },
-          "tooltip": [
-            {
-              "field": "chokepoint",
-              "type": "nominal",
-              "title": "Chokepoint"
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2
             },
-            {
-              "field": "month",
-              "type": "nominal",
-              "title": "Month"
-            },
-            {
-              "field": "ships",
-              "type": "quantitative",
-              "format": ".0f",
-              "title": "Ships per day"
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "temporal",
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "grid": false,
+                  "tickCount": {
+                    "expr": "width < 450 ? 4 : 8"
+                  },
+                  "labelOverlap": true
+                }
+              },
+              "y": {
+                "field": "ships",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Ships a day",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    125
+                  ],
+                  "nice": false
+                }
+              },
+              "color": {
+                "field": "chokepoint",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Strait of Hormuz",
+                    "Cape of Good Hope",
+                    "Suez Canal"
+                  ],
+                  "range": [
+                    "#f97316",
+                    "#111827",
+                    "#9ca3af"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "chokepoint",
+                  "type": "nominal",
+                  "title": "Chokepoint"
+                },
+                {
+                  "field": "m",
+                  "type": "temporal",
+                  "format": "%b %Y",
+                  "title": "Month"
+                },
+                {
+                  "field": "ships",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "Ships a day"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "m": "2023-01-01",
+                  "y": 112,
+                  "t": "Strait of Hormuz"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "calculate": "toDate(datum.m)",
+                "as": "m"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#f97316"
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "m": "2022-10-01",
+                  "y": 35,
+                  "t": "Cape of Good Hope"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "calculate": "toDate(datum.m)",
+                "as": "m"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "m": "2025-02-01",
+                  "y": 28,
+                  "t": "Suez Canal"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "calculate": "toDate(datum.m)",
+                "as": "m"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "field": "m",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
       }
     }
   ]
